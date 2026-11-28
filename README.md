@@ -21,7 +21,7 @@ Open `index.html` in a browser, or serve the folder: `python -m http.server`.
 Click "جرّب بيانات تجريبية" to try it.
 
 ## Tech
-HTML, CSS, vanilla JavaScript (ES6), SheetJS (xlsx) and mammoth.js (docx) from CDN,
+HTML, CSS, vanilla JavaScript (ES6), SheetJS (xlsx) and mammoth.js (docx) vendored locally in vendor/,
 `fetch` REST API calls, FileReader API, Git.
 
 ## Roadmap
