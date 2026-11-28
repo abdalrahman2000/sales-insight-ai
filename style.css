@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f6fb;color:#1c2333}
+header{background:#1f3a8a;color:#fff;padding:24px;text-align:center}
+header h1{margin:0 0 6px}
+main{max-width:900px;margin:20px auto;padding:0 16px}
+.card{background:#fff;border-radius:10px;padding:18px;margin-bottom:16px;box-shadow:0 1px 4px #0001}
+.hidden{display:none}
+button{background:#2563eb;color:#fff;border:0;padding:9px 16px;border-radius:6px;cursor:pointer;margin:6px 6px 6px 0}
+button:hover{background:#1d4ed8}
+textarea,input[type=text],input[type=password]{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;margin:6px 0}
+label{display:block;margin:8px 0}
+.hint{color:#64748b;font-size:14px}
+.kpis{display:flex;gap:12px;flex-wrap:wrap}
+.kpi{flex:1;min-width:150px;background:#eef2ff;border-radius:8px;padding:12px}
+.kpi b{display:block;font-size:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.row{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.row span:first-child{width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:12px;background:#2563eb;border-radius:3px}
+pre{white-space:pre-wrap;background:#f8fafc;padding:12px;border-radius:6px}
