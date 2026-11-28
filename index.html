@@ -1,47 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sales Insight AI</title>
+<title>محلل المبيعات الذكي</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Sales Insight AI</h1>
-  <p>Upload a sales CSV, get instant stats and an AI-written summary.</p>
+  <h1>محلل المبيعات الذكي</h1>
+  <p>ارفع ملف المبيعات (إكسل، وورد أو CSV) واحصل فوراً على الأرقام والرسوم وملخص بالذكاء الاصطناعي.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. Load data</h2>
-    <input type="file" id="file" accept=".csv">
-    <button id="sample" type="button">Use sample data</button>
-    <p class="hint">Columns: <code>date, product, customer, quantity, price</code></p>
-    <textarea id="paste" rows="5" placeholder="...or paste CSV here"></textarea>
-    <button id="analyze" type="button">Analyze</button>
+    <h2>1. تحميل البيانات</h2>
+    <input type="file" id="file" accept=".csv,.txt,.xlsx,.xls,.docx">
+    <button id="sample" type="button">جرّب بيانات تجريبية</button>
+    <p class="hint">ملفات إكسل ووورد: تقارير الزبائن العربية تُقرأ كما هي
+      (<code>اسم العميل، الكمية، القيمة</code>). أعمدة CSV: <code>date, product, customer, quantity, price</code></p>
+    <textarea id="paste" rows="5" placeholder="...أو الصق بيانات CSV هنا"></textarea>
+    <button id="analyze" type="button">حلّل</button>
+    <p class="hint" id="status"></p>
   </section>
 
   <section class="card hidden" id="results">
-    <h2>2. Stats</h2>
+    <h2>2. النتائج</h2>
     <div class="kpis" id="kpis"></div>
     <div class="grid">
-      <div><h3>Top products</h3><div id="products"></div></div>
-      <div><h3>Top customers</h3><div id="customers"></div></div>
+      <div><h3>المواد الأعلى مبيعاً</h3><div id="products"></div></div>
+      <div><h3>الزبائن الأعلى شراءً</h3><div id="customers"></div></div>
     </div>
-    <h3>Revenue by month</h3>
+    <h3>المبيعات حسب الشهر</h3>
     <div id="months"></div>
   </section>
 
   <section class="card hidden" id="aiCard">
-    <h2>3. AI insights</h2>
-    <label>OpenAI-compatible API key (kept in this browser only)
-      <input type="password" id="key" placeholder="sk-...">
+    <h2>3. ملخص الذكاء الاصطناعي</h2>
+    <label>مفتاح OpenAI المتوافق (يبقى في هذا المتصفح فقط)
+      <input type="password" id="key" placeholder="sk-..." dir="ltr">
     </label>
-    <label>Model <input type="text" id="model" value="gpt-4o-mini"></label>
-    <button id="ask" type="button">Generate AI summary</button>
+    <label>النموذج <input type="text" id="model" value="gpt-4o-mini" dir="ltr"></label>
+    <button id="ask" type="button">أنشئ الملخص</button>
     <pre id="ai"></pre>
   </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
