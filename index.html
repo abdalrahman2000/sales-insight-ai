@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Insight AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Sales Insight AI</h1>
+  <p>Upload a sales CSV, get instant stats and an AI-written summary.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Load data</h2>
+    <input type="file" id="file" accept=".csv">
+    <button id="sample" type="button">Use sample data</button>
+    <p class="hint">Columns: <code>date, product, customer, quantity, price</code></p>
+    <textarea id="paste" rows="5" placeholder="...or paste CSV here"></textarea>
+    <button id="analyze" type="button">Analyze</button>
+  </section>
+
+  <section class="card hidden" id="results">
+    <h2>2. Stats</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div><h3>Top products</h3><div id="products"></div></div>
+      <div><h3>Top customers</h3><div id="customers"></div></div>
+    </div>
+    <h3>Revenue by month</h3>
+    <div id="months"></div>
+  </section>
+
+  <section class="card hidden" id="aiCard">
+    <h2>3. AI insights</h2>
+    <label>OpenAI-compatible API key (kept in this browser only)
+      <input type="password" id="key" placeholder="sk-...">
+    </label>
+    <label>Model <input type="text" id="model" value="gpt-4o-mini"></label>
+    <button id="ask" type="button">Generate AI summary</button>
+    <pre id="ai"></pre>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
